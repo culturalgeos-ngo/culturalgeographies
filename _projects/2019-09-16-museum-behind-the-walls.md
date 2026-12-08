@@ -3,6 +3,7 @@ title: "Museum Behind The Walls"
 date: 2019-09-16
 tags: ['ngo', 'education']
 role: "Організатор і автор"
+photos: museum-behind-the-walls
 excerpt: "Educational program“Museum behind the walls”proposed participants to discover the meaning and history of architecture, urban rituals, symbols and habits. The program was designed f"
 ---
 

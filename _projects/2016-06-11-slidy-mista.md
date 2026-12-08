@@ -3,7 +3,7 @@ title: "Сліди Міста"
 date: 2016-06-11
 tags: ['ngo', 'art']
 role: "Організатор і автор"
-image: "/assets/images/projects/citytraces_GYnvPC750x450_q85_crop.png"
+photos: city-traces
 excerpt: "Цього року “Культурні географії” разом з ініціативоюЕхо.контактрозпочинають роботу над проектом City Traces, що був розроблений під час програми#CultureForLocalDevelopment, організ"
 ---
 

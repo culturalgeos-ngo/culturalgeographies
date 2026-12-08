@@ -55,18 +55,61 @@ Things to know:
 - **Adding a plugin.** Add it to both `Gemfile` and `.local-build/Gemfile`, and only use plugins that GitHub Pages supports.
 - **`exclude` in `_config.yml`.** Listing anything under `exclude:` replaces Jekyll's default exclusions, so `vendor` has to stay on the list or the build will fail.
 
-## Images
+## Photos
 
-All site images live under `assets/images/` (`team/` and `projects/`).
-Reference them through `relative_url` so the `/culturalgeographies` base path is
-added:
+All photos live in `assets/images/`:
+
+| Folder | Contents |
+| --- | --- |
+| `projects/<project>/` | One folder per project. The Ukrainian and English pages of a project share it. |
+| `team/` | Team portraits used on the team pages. `team/old-site/` has the older landscape versions. |
+| `posts/<post>/` | Photos from the old site's blog posts. |
+| `logos/` | Organisation and programme logos. |
+| `unsorted/` | Photos from the old site that weren't attached to any page. |
+
+The photos in these folders were downloaded from the old WordPress site.
+
+### Adding photos to a project
+
+1. Put the photos in the project's folder, e.g.
+   `assets/images/projects/inclusive-photolaboratory/`.
+2. Name them with a number prefix: `01-opening.jpg`, `02-workshop.jpg`, …
+   They appear in file-name order. The first one is the cover, and the rest
+   form a gallery under the text. Rename a file to change the order.
+
+Use `.jpg`, `.png`, `.gif` or `.webp`, and keep each photo around 2000 px wide
+or less.
+
+### A new project
+
+1. Create a folder in `assets/images/projects/`, e.g. `my-new-project/`, and add
+   numbered photos as above.
+2. In the project's file in `_projects/`, add the folder name to the front
+   matter:
+
+   ```yaml
+   photos: my-new-project
+   ```
+
+The first photo is the cover and is also used as the preview image when the
+page is shared on social media. To use a different cover, set
+`image: "/assets/images/projects/my-new-project/05-something.jpg"`.
+
+### Black and white
+
+Every photo on the site is shown in black and white, and appears in its original
+colour on hover. That rule is at the top of `assets/css/main.css`. The site logo
+is excluded. To keep any other image in colour, give it `class="no-bw"`.
+
+On phones and tablets there's no hover, so photos stay black and white.
+
+### Linking an image by hand
+
+Use `relative_url` so the `/culturalgeographies` base path is added:
 
 ```liquid
 <img src="{{ '/assets/images/team/name.jpg' | relative_url }}" alt="…">
 ```
-
-In front matter, write `image: "/assets/images/projects/name.jpg"`. The
-layouts add the base path themselves.
 
 `oldsite/` is an archived copy of the previous WordPress site. The new pages
 don't use anything in it.

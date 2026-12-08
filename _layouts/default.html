@@ -7,6 +7,13 @@
   <meta name="description" content="{{ page.description | default: site.description }}">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   {% seo %}
+  {% if page.photos and page.image == nil %}
+  {% include project-photos.html folder=page.photos %}
+  {% if project_cover %}
+  <meta property="og:image" content="{{ project_cover | absolute_url }}">
+  <meta name="twitter:image" content="{{ project_cover | absolute_url }}">
+  {% endif %}
+  {% endif %}
 </head>
 <body>
 

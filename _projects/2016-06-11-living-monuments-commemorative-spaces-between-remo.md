@@ -3,7 +3,7 @@ title: "Living Monuments: Commemorative Spaces Between Removal And Re-Invention"
 date: 2016-06-11
 tags: ['ngo', 'art']
 role: "Організатор і автор"
-image: "/assets/images/projects/pic_13.jpg"
+photos: living-monuments
 excerpt: "This an educational program that through artistic interaction with memorial landscapes of Germany and Ukraine seeks to enhance understanding of the politics of remembrances and pro"
 ---
 

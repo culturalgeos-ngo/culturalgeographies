@@ -1,0 +1,17 @@
+{% comment %}
+  Collects the photos in assets/images/projects/<folder>/, sorted by file name.
+  Usage: {% include project-photos.html folder=page.photos %}
+  Sets:  project_photos (list of files; each has .path) and project_cover (path).
+  The cover is page.image if set, otherwise the first photo in the folder.
+{% endcomment %}
+{% assign project_photos = "" | split: "" %}
+{% assign project_cover = page.image %}
+{% if include.folder %}
+  {% assign photos_dir = "/assets/images/projects/" | append: include.folder | append: "/" %}
+  {% assign project_photos = site.static_files
+     | where_exp: "f", "f.path contains photos_dir"
+     | where_exp: "f", "f.extname != ''"
+     | where_exp: "f", "'.jpg.jpeg.png.gif.webp.JPG.JPEG.PNG' contains f.extname"
+     | sort: "path" %}
+  {% unless project_cover %}{% assign project_cover = project_photos.first.path %}{% endunless %}
+{% endif %}

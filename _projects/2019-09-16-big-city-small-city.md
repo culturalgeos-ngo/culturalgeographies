@@ -3,7 +3,7 @@ title: "Big City Small City"
 date: 2019-09-16
 tags: ['ngo', 'education']
 role: "Організатор і автор"
-image: "/assets/images/projects/misto.jpg"
+photos: big-city-small-city
 excerpt: "Big City Small Cityis our first big project held in August 2015 which brought together artists, architects, sociologists, geographers, activists in work with children in public spa"
 ---
 

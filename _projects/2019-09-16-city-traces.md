@@ -3,7 +3,7 @@ title: "City Traces"
 date: 2019-09-16
 tags: ['ngo', 'art']
 role: "Організатор і автор"
-image: "/assets/images/projects/citytraces_GYnvPC750x450_q85_crop.png"
+photos: city-traces
 excerpt: "City tracesis culture project which proposes the multidisciplinary program for Understanding of the Present through discovering and rethinking the Past. The project is aimed to dev"
 ---
 

@@ -70,6 +70,37 @@ a {
 }
  
 a:hover { border-color: var(--black); }
+
+/* Photos: black and white by default, original colour on hover.
+   Add class="no-bw" to an image that should always stay in colour. */
+img {
+  filter: grayscale(100%);
+  transition: filter 0.4s ease;
+}
+img:hover,
+a:focus-visible img,
+.site-logo__img,
+img.no-bw { filter: none; }
+
+/* Project photos */
+.project-cover {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-md);
+}
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin: var(--space-md) 0;
+}
+.project-gallery a { display: block; border: none; }
+.project-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
  
 .mono {
   font-family: var(--font-mono);
@@ -438,11 +469,7 @@ a:hover { border-color: var(--black); }
   object-fit: cover;
   object-position: top;
   margin-bottom: var(--space-sm);
-  filter: grayscale(20%);
-  transition: filter 0.3s;
 }
- 
-.team-card__photo:hover { filter: grayscale(0%); }
  
 .team-card__name {
   font-size: 1rem;
