@@ -2,6 +2,7 @@
 layout: default
 title: Контакт
 lang: uk
+ref: contact
 permalink: /kontakt/
 ---
 

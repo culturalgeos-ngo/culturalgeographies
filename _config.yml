@@ -23,18 +23,46 @@ collections:
     permalink: /projects/:name/
 
 # Defaults
+# Language: everything is Ukrainian (uk) unless it lives under en/ or _projects/en/.
+# Pages in the two languages are linked by giving them the same `ref:` in front matter.
 defaults:
   - scope:
       path: ""
+    values:
+      lang: "uk"
+  - scope:
+      path: "en"
+    values:
+      lang: "en"
+      description: "NGO researching culture, space and communities"
+  - scope:
+      path: "_posts/uk"
       type: "posts"
     values:
       layout: "post"
       lang: "uk"
+      permalink: /blog/:title/
   - scope:
-      path: ""
+      path: "_posts/en"
+      type: "posts"
+    values:
+      layout: "post"
+      lang: "en"
+      permalink: /en/blog/:title/
+  - scope:
+      path: "_projects/uk"
       type: "projects"
     values:
       layout: "project"
+      lang: "uk"
+      permalink: /projects/:name/
+  - scope:
+      path: "_projects/en"
+      type: "projects"
+    values:
+      layout: "project"
+      lang: "en"
+      permalink: /en/projects/:name/
 
 # Exclude
 exclude:

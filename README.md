@@ -55,6 +55,64 @@ Things to know:
 - **Adding a plugin.** Add it to both `Gemfile` and `.local-build/Gemfile`, and only use plugins that GitHub Pages supports.
 - **`exclude` in `_config.yml`.** Listing anything under `exclude:` replaces Jekyll's default exclusions, so `vendor` has to stay on the list or the build will fail.
 
+## Languages
+
+The site has a Ukrainian version at the root and an English version under `/en/`.
+Both use the same layouts, includes, team list and photos; only the text differs.
+
+| Where | What |
+| --- | --- |
+| `index.md`, `pro-nas.md`, `proekty.md`, … | Ukrainian pages |
+| `en/` | English pages (`en/about.md`, `en/projects.md`, …) |
+| `_projects/uk/`, `_projects/en/` | Projects in each language |
+| `_posts/uk/`, `_posts/en/` | Methodology notes, photo reports and open calls, shown on the Publications page |
+| `_data/i18n.yml` | Interface text: menu, footer, labels, filters, tag names |
+| `_data/team.yml` | Team members, with names, roles and bios in both languages |
+
+Language is set automatically from the folder (see `defaults` in `_config.yml`), so
+files don't need a `lang:` line. Ukrainian projects are published at
+`/projects/<file-name>/` and English ones at `/en/projects/<file-name>/`.
+
+### Linking the two versions of a page
+
+Give both versions the same `ref:` in their front matter:
+
+```yaml
+ref: inclusive-photolaboratory
+```
+
+The UA / EN switch in the header then goes straight to the other version, and
+the page gets `hreflang` links for search engines. A page without a counterpart
+switches to the other language's home page.
+
+### Adding a project in both languages
+
+1. Add the photos to `assets/images/projects/<folder>/` (see Photos below).
+2. Create `_projects/uk/<date>-<name>.md` and `_projects/en/<date>-<name>.md`.
+   Give both the same `date`, `ref`, `tags` and `photos`, and write `title`,
+   `excerpt`, `role` and the text in each language.
+
+### Adding a methodology note, photo report or open call
+
+Create `_posts/uk/<date>-<name>.md` and `_posts/en/<date>-<name>.md` with the same
+`ref:` and front matter like this:
+
+```yaml
+title: "Назва нотатки"
+ref: my-note
+category: note          # note, photoreport or opencall
+image: /assets/images/posts/my-note/01-cover.jpg
+```
+
+The category decides the tab on the Publications page: Методологічні нотатки /
+Methodology notes, Фотозвіти / Photo reports, or Відкриті набори / Open calls.
+Entries are listed newest first and are published at `/blog/<name>/` and `/en/blog/<name>/`.
+Put their photos in `assets/images/posts/<name>/`.
+
+Tags are written in English (`ngo`, `education`, `art`, `books`, `inclusion`,
+`research`, `supported`); their displayed names in each language come from
+`_data/i18n.yml`.
+
 ## Photos
 
 All photos live in `assets/images/`:
@@ -84,7 +142,7 @@ or less.
 
 1. Create a folder in `assets/images/projects/`, e.g. `my-new-project/`, and add
    numbered photos as above.
-2. In the project's file in `_projects/`, add the folder name to the front
+2. In the project's files in `_projects/uk/` and `_projects/en/`, add the folder name to the front
    matter:
 
    ```yaml

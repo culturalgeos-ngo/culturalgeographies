@@ -1,0 +1,14 @@
+{% comment %} Team cards for one group. Usage: {% include team-grid.html group="current" %} {% endcomment %}
+{% assign t = site.data.i18n[page.lang] %}
+{% assign lang = page.lang %}
+{% assign members = site.data.team | where: "group", include.group %}
+<div class="team-grid">
+  {% for m in members %}
+  <div class="team-card">
+    <img src="{{ '/assets/images/team/' | append: m.photo | relative_url }}" alt="{{ m.name[lang] }}" class="team-card__photo">
+    <h3 class="team-card__name">{{ m.name[lang] }}</h3>
+    <p class="team-card__role">{{ m.role[lang] }}</p>
+    <p class="team-card__bio">{{ m.bio[lang] }}</p>
+  </div>
+  {% endfor %}
+</div>

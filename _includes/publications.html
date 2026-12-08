@@ -1,0 +1,78 @@
+{% comment %} Methodology notes, photo reports and open calls in this page's language. Posts are sorted into tabs by their `category:` (note, photoreport, opencall). {% endcomment %}
+{% assign t = site.data.i18n[page.lang] %}
+{% assign lang_posts = site.posts | where: "lang", page.lang %}
+<div class="publications">
+  <div class="pub-type-tabs">
+    <button class="pub-tab active" data-tab="notes">{{ t.pub_tabs.notes }}</button>
+    <button class="pub-tab" data-tab="photos">{{ t.pub_tabs.photos }}</button>
+    <button class="pub-tab" data-tab="opencalls">{{ t.pub_tabs.opencalls }}</button>
+  </div>
+
+  <div id="tab-notes" class="tab-content">
+    <div class="notes-list">
+      {% assign notes = lang_posts | where: 'category', 'note' | sort: 'date' | reverse %}
+      {% for note in notes %}
+      <div class="note-card">
+        <p class="note-card__date">{{ note.date | date: t.date_format }}</p>
+        <h3 class="note-card__title"><a href="{{ note.url | relative_url }}">{{ note.title }}</a></h3>
+        <p class="note-card__excerpt">{{ note.excerpt | strip_html | truncate: 200 }}</p>
+      </div>
+      {% endfor %}
+      {% if notes.size == 0 %}
+      <div class="note-card">
+        <p class="note-card__excerpt">{{ t.notes_soon }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div id="tab-photos" class="tab-content" style="display:none">
+    <div class="photoreports-grid">
+      {% assign reports = lang_posts | where: 'category', 'photoreport' | sort: 'date' | reverse %}
+      {% for report in reports %}
+      <div class="photoreport-card">
+        {% if report.image %}
+        <a href="{{ report.url | relative_url }}">
+          <img src="{{ report.image | relative_url }}" alt="{{ report.title }}" class="photoreport-card__image">
+        </a>
+        {% endif %}
+        <p class="photoreport-card__date">{{ report.date | date: t.date_format }}</p>
+        <h3 class="photoreport-card__title"><a href="{{ report.url | relative_url }}">{{ report.title }}</a></h3>
+        <p class="photoreport-card__text">{{ report.excerpt | strip_html | truncate: 150 }}</p>
+      </div>
+      {% endfor %}
+      {% if reports.size == 0 %}
+      <p class="note-card__excerpt">{{ t.photos_soon }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div id="tab-opencalls" class="tab-content" style="display:none">
+    <div class="notes-list">
+      {% assign calls = lang_posts | where: 'category', 'opencall' | sort: 'date' | reverse %}
+      {% for call in calls %}
+      <div class="note-card">
+        <p class="note-card__date">{{ call.date | date: t.date_format }}</p>
+        <h3 class="note-card__title"><a href="{{ call.url | relative_url }}">{{ call.title }}</a></h3>
+        <p class="note-card__excerpt">{{ call.excerpt | strip_html | truncate: 200 }}</p>
+      </div>
+      {% endfor %}
+      {% if calls.size == 0 %}
+      <div class="note-card">
+        <p class="note-card__excerpt">{{ t.opencalls_soon }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.pub-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.pub-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).style.display = '';
+  });
+});
+</script>

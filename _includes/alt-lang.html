@@ -1,0 +1,16 @@
+{% comment %}
+  Finds this page's version in the other language.
+  Sets: t (interface text for this page), alt_lang (uk/en), alt_url, alt (the matching page, or nil).
+  Pages, projects and posts are matched by the same `ref:` in their front matter.
+  Without a match, alt_url is the other language's home page.
+{% endcomment %}
+{% assign t = site.data.i18n[page.lang] %}
+{% if page.lang == "en" %}{% assign alt_lang = "uk" %}{% else %}{% assign alt_lang = "en" %}{% endif %}
+{% assign alt_url = site.data.i18n[alt_lang].home_url %}
+{% assign alt = nil %}
+{% if page.ref %}
+  {% assign alt = site.pages | where: "ref", page.ref | where: "lang", alt_lang | first %}
+  {% unless alt %}{% assign alt = site.projects | where: "ref", page.ref | where: "lang", alt_lang | first %}{% endunless %}
+  {% unless alt %}{% assign alt = site.posts | where: "ref", page.ref | where: "lang", alt_lang | first %}{% endunless %}
+  {% if alt %}{% assign alt_url = alt.url %}{% endif %}
+{% endif %}

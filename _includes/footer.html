@@ -1,26 +1,25 @@
+{% include alt-lang.html %}
 <footer class="site-footer">
   <div class="container">
     <div class="footer-col">
-      <p class="footer-col__label">Культурні географії</p>
-      <p>Громадська організація, що досліджує культуру, простір і спільноти.</p>
+      <p class="footer-col__label">{{ t.site_title }}</p>
+      <p>{{ t.site_description }}.</p>
     </div>
     <div class="footer-col">
-      <p class="footer-col__label">Навігація</p>
-      <p><a href="{{ '/pro-nas/' | relative_url }}">Про нас</a></p>
-      <p><a href="{{ '/proekty/' | relative_url }}">Проєкти</a></p>
-      <p><a href="{{ '/publikatsii/' | relative_url }}">Публікації</a></p>
-      <p><a href="{{ '/komanda/' | relative_url }}">Команда</a></p>
-      <p><a href="{{ '/kontakt/' | relative_url }}">Контакт</a></p>
+      <p class="footer-col__label">{{ t.footer_navigation }}</p>
+      {% for item in t.footer_nav %}
+      <p><a href="{{ item.url | relative_url }}">{{ item.title }}</a></p>
+      {% endfor %}
     </div>
     <div class="footer-col">
-      <p class="footer-col__label">Контакт</p>
+      <p class="footer-col__label">{{ t.footer_contact }}</p>
       <p><a href="mailto:info@culturalgeographies.org">info@culturalgeographies.org</a></p>
-      <p><a href="{{ '/en/' | relative_url }}">English version</a></p>
+      <p><a href="{{ alt_url | relative_url }}" hreflang="{{ alt_lang }}">{{ t.other_language }}</a></p>
     </div>
   </div>
   <div class="container">
     <div class="footer-bottom">
-      <p>© {{ 'now' | date: '%Y' }} Культурні географії</p>
+      <p>© {{ 'now' | date: '%Y' }} {{ t.site_title }}</p>
     </div>
   </div>
 </footer>

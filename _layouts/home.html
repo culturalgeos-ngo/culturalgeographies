@@ -1,0 +1,68 @@
+---
+layout: default
+---
+{% assign t = site.data.i18n[page.lang] %}
+<section class="hero">
+  <div class="container">
+    <h1 class="hero__tagline">{{ t.home_tagline }}</h1>
+    <div class="hero__meta">
+      <div class="hero__stat">
+        <span class="hero__stat-number">2015</span>
+        <span class="hero__stat-label">{{ t.stat_founded }}</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-number">20+</span>
+        <span class="hero__stat-label">{{ t.stat_projects }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feed">
+  <div class="container">
+    <div class="feed__header">
+      <span class="mono">{{ t.latest }}</span>
+      <a href="{{ t.projects_url | relative_url }}" class="mono">{{ t.all_projects }}</a>
+    </div>
+    <div class="feed__grid">
+
+      {% assign recent_projects = site.projects | where: "lang", page.lang | sort: 'date' | reverse %}
+      {% for project in recent_projects limit: 3 %}
+      <div class="feed__item">
+        <p class="feed__item-type">{{ t.project }}</p>
+        <h3 class="feed__item-title"><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+        <p class="feed__item-excerpt">{{ project.excerpt | strip_html | truncate: 120 }}</p>
+      </div>
+      {% endfor %}
+
+      {% assign recent_posts = site.posts | where: "lang", page.lang %}
+      {% for post in recent_posts limit: 3 %}
+      <div class="feed__item {% if post.category == 'photoreport' %}feed__item--photo{% endif %}">
+        {% if post.image and post.category == 'photoreport' %}
+        <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" class="feed__item-image">
+        {% endif %}
+        <p class="feed__item-type">{% if post.category == 'photoreport' %}{{ t.photoreport }}{% elsif post.category == 'opencall' %}{{ t.opencall }}{% else %}{{ t.note }}{% endif %}</p>
+        <h3 class="feed__item-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="feed__item-excerpt">{{ post.excerpt | strip_html | truncate: 120 }}</p>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+<section class="partners-strip">
+  <div class="container">
+    <p class="partners-strip__label">{{ t.partners_label }}</p>
+    <ul class="partners-strip__list">
+      <li>Ukrainian Cultural Foundation</li>
+      <li>British Council</li>
+      <li>Galeria Labirynt</li>
+      <li>Docudays UA</li>
+      <li>86 Festival</li>
+      <li>Contemporary Art Center Zaporizhzhia</li>
+      <li>DCCC</li>
+      <li>PinchukArtCentre</li>
+    </ul>
+  </div>
+</section>

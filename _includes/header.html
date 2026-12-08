@@ -1,17 +1,22 @@
+{% include alt-lang.html %}
 <header class="site-header">
   <div class="container">
-    <a href="{{ '/' | relative_url }}" class="site-logo">
-      <img src="{{ '/assets/images/cg_logo.png' | relative_url }}" alt="Культурні географії" class="site-logo__img">
-      <span class="site-logo__text">Культурні<br>географії</span>
+    <a href="{{ t.home_url | relative_url }}" class="site-logo">
+      <img src="{{ '/assets/images/cg_logo.png' | relative_url }}" alt="{{ t.site_title }}" class="site-logo__img">
+      <span class="site-logo__text">{{ t.site_title | replace_first: " ", "<br>" }}</span>
     </a>
     <nav class="site-nav">
-      <a href="{{ '/pro-nas/' | relative_url }}" {% if page.url contains 'pro-nas' %}class="active"{% endif %}>Про нас</a>
-      <a href="{{ '/proekty/' | relative_url }}" {% if page.url contains 'proekty' %}class="active"{% endif %}>Проєкти</a>
-      <a href="{{ '/publikatsii/' | relative_url }}" {% if page.url contains 'publikatsii' %}class="active"{% endif %}>Публікації</a>
-      <a href="{{ '/kontakt/' | relative_url }}" {% if page.url contains 'kontakt' %}class="active"{% endif %}>Контакт</a>
+      {% for item in t.nav %}
+      <a href="{{ item.url | relative_url }}" {% if page.ref == item.ref or item.ref == "projects" and page.collection == "projects" %}class="active"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
       <span class="lang-group">
-        <a href="{{ '/ua/' | relative_url }}" class="lang-switch">UA</a>
-        <a href="{{ '/en/' | relative_url }}" class="lang-switch">EN</a>
+        {% if page.lang == "en" %}
+        <a href="{{ alt_url | relative_url }}" class="lang-switch" hreflang="uk" lang="uk">UA</a>
+        <a href="{{ page.url | relative_url }}" class="lang-switch active" aria-current="true">EN</a>
+        {% else %}
+        <a href="{{ page.url | relative_url }}" class="lang-switch active" aria-current="true">UA</a>
+        <a href="{{ alt_url | relative_url }}" class="lang-switch" hreflang="en" lang="en">EN</a>
+        {% endif %}
       </span>
     </nav>
   </div>

@@ -1,0 +1,43 @@
+{% comment %} Filterable list of this language's projects. {% endcomment %}
+{% assign t = site.data.i18n[page.lang] %}
+<div class="projects-grid">
+  <div class="filters">
+    {% for f in t.filters %}
+    <button class="filter-btn{% if forloop.first %} active{% endif %}" data-filter="{{ f[0] }}">{{ f[1] }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="projects-list" id="projects-list">
+    {% assign sorted_projects = site.projects | where: "lang", page.lang | sort: 'date' | reverse %}
+    {% for project in sorted_projects %}
+    <div class="project-card" data-tags="{{ project.tags | join: ' ' }}">
+      <div>
+        <div class="project-card__meta">
+          {% for tag in project.tags %}
+          <span class="tag">{{ t.tags[tag] | default: tag }}</span>
+          {% endfor %}
+        </div>
+        <h3 class="project-card__title">
+          <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
+        </h3>
+        <p class="project-card__desc">{{ project.excerpt | strip_html | truncate: 160 }}</p>
+      </div>
+      <span class="project-card__year">{{ project.date | date: '%Y' }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.project-card').forEach(card => {
+      const tags = (card.dataset.tags || '').split(' ');
+      card.style.display = (filter === 'all' || tags.includes(filter)) ? '' : 'none';
+    });
+  });
+});
+</script>

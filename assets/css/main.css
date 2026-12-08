@@ -196,6 +196,9 @@ img.no-bw { filter: none; }
   border: none;
 }
 
+.lang-switch:hover,
+.lang-switch.active { color: var(--black); }
+
 .lang-group {
   display: flex;
   gap: 0.3rem;

@@ -1,0 +1,20 @@
+{% comment %} Full team block: current team, the art collective, former members. {% endcomment %}
+{% assign t = site.data.i18n[page.lang] %}
+<section class="team-section">
+  <p class="team-section__label">{{ t.team_current }}</p>
+  {% include team-grid.html group="current" %}
+</section>
+
+<div class="variable-name-block">
+  <div>
+    <p class="variable-name-block__label">{{ t.collective_label }}</p>
+    <h3 class="variable-name-block__title">Variable Name / Назва змінна</h3>
+    <p class="variable-name-block__desc">{{ t.collective_text }}</p>
+  </div>
+  <a href="https://variablename.art" target="_blank" class="variable-name-block__link">{{ t.collective_link }}</a>
+</div>
+
+<section class="team-section">
+  <p class="team-section__label">{{ t.team_former }}</p>
+  {% include team-grid.html group="former" %}
+</section>

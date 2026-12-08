@@ -1,18 +1,21 @@
 ---
 layout: default
 ---
-
+{% assign t = site.data.i18n[page.lang] %}
+{% assign pubs = t.nav | where: "ref", "publications" | first %}
 <div class="page-header">
   <div class="container--narrow">
     <p class="page-header__section">
       {% if page.category == 'photoreport' %}
-        <a href="{{ '/publikatsii/' | relative_url }}">Фотозвіти</a>
+        <a href="{{ pubs.url | relative_url }}">{{ t.pub_tabs.photos }}</a>
+      {% elsif page.category == 'opencall' %}
+        <a href="{{ pubs.url | relative_url }}">{{ t.pub_tabs.opencalls }}</a>
       {% else %}
-        <a href="{{ '/publikatsii/' | relative_url }}">Методологічні нотатки</a>
+        <a href="{{ pubs.url | relative_url }}">{{ t.pub_tabs.notes }}</a>
       {% endif %}
     </p>
     <h1>{{ page.title }}</h1>
-    <p class="mono" style="margin-top:1rem;">{{ page.date | date: '%d.%m.%Y' }}</p>
+    <p class="mono" style="margin-top:1rem;">{{ page.date | date: t.date_format }}</p>
   </div>
 </div>
 

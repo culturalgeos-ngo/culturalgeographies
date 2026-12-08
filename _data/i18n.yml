@@ -1,0 +1,142 @@
+# Interface text for both languages. Pages pick their set with page.lang (uk or en).
+# To change a label on the site, change it here; layouts and includes read from this file.
+
+uk:
+  site_title: Культурні географії
+  site_description: Громадська організація, що досліджує культуру, простір і спільноти
+  home_url: /
+  nav:
+    - { title: Про нас, url: /pro-nas/, ref: about }
+    - { title: Проєкти, url: /proekty/, ref: projects }
+    - { title: Публікації, url: /publikatsii/, ref: publications }
+    - { title: Контакт, url: /kontakt/, ref: contact }
+  footer_nav:
+    - { title: Про нас, url: /pro-nas/ }
+    - { title: Проєкти, url: /proekty/ }
+    - { title: Публікації, url: /publikatsii/ }
+    - { title: Команда, url: /komanda/ }
+    - { title: Контакт, url: /kontakt/ }
+  projects_url: /proekty/
+  footer_navigation: Навігація
+  footer_contact: Контакт
+  other_language: English version
+  projects: Проєкти
+  publications: Видання
+  partners: Партнери
+  role: Роль ГО
+  project: Проєкт
+  note: Нотатка
+  photoreport: Фотозвіт
+  opencall: Відкритий набір
+  all_projects: Всі проєкти →
+  latest: Останнє
+  pdf_loading: Завантаження...
+  pdf_error: Не вдалось завантажити PDF
+  date_format: "%d.%m.%Y"
+  filters:
+    all: Всі
+    ngo: Проєкти ГО
+    supported: Підтримані нами
+    education: Освіта
+    art: Мистецтво
+    books: Видання
+    inclusion: Інклюзія
+    research: Дослідження
+  tags:
+    ngo: ГО
+    supported: підтримка
+    education: освіта
+    art: мистецтво
+    books: видання
+    inclusion: інклюзія
+    research: дослідження
+  pub_tabs:
+    notes: Методологічні нотатки
+    photos: Фотозвіти
+    opencalls: Відкриті набори
+  notes_soon: Нотатки з'являться тут зовсім скоро.
+  photos_soon: Фотозвіти з'являться тут зовсім скоро.
+  opencalls_soon: Відкриті набори з'являться тут зовсім скоро.
+  team_current: Актуальна команда
+  team_former: Співзасновниці та колишні учасниці
+  collective_label: Мистецький колектив
+  collective_text: >-
+    Марина Хрипун і Валерія Карпань також ведуть спільну художню практику як мистецький колектив
+    Variable Name / Назва змінна. Художні проєкти колективу і кураторська діяльність ГО взаємно
+    збагачують одна одну: практика дає глибину дослідженням, а організаційна інфраструктура —
+    можливість реалізовувати складні проєкти.
+  collective_link: Сайт колективу →
+  home_tagline: "Досліджуємо культуру,<br><em>простір і спільноти</em>"
+  stat_founded: Рік заснування
+  stat_projects: Проєктів
+  partners_label: Партнери та підтримка
+
+en:
+  site_title: Cultural Geographies
+  site_description: NGO researching culture, space and communities
+  home_url: /en/
+  nav:
+    - { title: About, url: /en/about/, ref: about }
+    - { title: Projects, url: /en/projects/, ref: projects }
+    - { title: Publications, url: /en/publications/, ref: publications }
+    - { title: Contact, url: /en/contact/, ref: contact }
+  footer_nav:
+    - { title: About, url: /en/about/ }
+    - { title: Projects, url: /en/projects/ }
+    - { title: Publications, url: /en/publications/ }
+    - { title: Team, url: /en/team/ }
+    - { title: Contact, url: /en/contact/ }
+  projects_url: /en/projects/
+  footer_navigation: Navigation
+  footer_contact: Contact
+  other_language: Українська версія
+  projects: Projects
+  publications: Publications
+  partners: Partners
+  role: Role of the NGO
+  project: Project
+  note: Note
+  photoreport: Photo report
+  opencall: Open call
+  all_projects: All projects →
+  latest: Latest
+  pdf_loading: Loading...
+  pdf_error: Could not load the PDF
+  date_format: "%d.%m.%Y"
+  filters:
+    all: All
+    ngo: NGO projects
+    supported: Supported by us
+    education: Education
+    art: Art
+    books: Publications
+    inclusion: Inclusion
+    research: Research
+  tags:
+    ngo: NGO
+    supported: supported
+    education: education
+    art: art
+    books: publications
+    inclusion: inclusion
+    research: research
+  pub_tabs:
+    notes: Methodology notes
+    photos: Photo reports
+    opencalls: Open calls
+  notes_soon: Notes will appear here soon.
+  photos_soon: Photo reports will appear here soon.
+  opencalls_soon: Open calls will appear here soon.
+  team_current: Current team
+  team_former: Co-founders and former members
+  collective_label: Art collective
+  collective_text: >-
+    Maryna Khrypun and Valeria Karpan also share an artistic practice as the art collective
+    Variable Name / Назва змінна. The collective's art projects and the NGO's curatorial work
+    enrich each other: the practice gives depth to the research, and the organisation's
+    infrastructure makes complex projects possible.
+  collective_link: Collective website →
+  home_tagline: "Researching culture,<br><em>space and communities</em>"
+  stat_founded: Founded
+  stat_projects: Projects
+  partners_label: Partners and support

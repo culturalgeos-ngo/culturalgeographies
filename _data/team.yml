@@ -1,0 +1,70 @@
+# Team members, shown on the About and Team pages in both languages.
+# group: current or former. photo: file in assets/images/team/.
+
+- photo: maryna-khrypun.jpg
+  group: current
+  name: { uk: Марина Хрипун, en: Maryna Khrypun }
+  role: { uk: "Директорка, кураторка", en: "Director, curator" }
+  bio:
+    uk: >-
+      Кураторка і дослідниця, що спеціалізується на партиципаторному мистецтві та інклюзивних
+      практиках. Долучилась до організації у 2016 році, привнісши напрями інклюзії та кураторських
+      проєктів. З 2025 року — директорка ГО.
+    en: >-
+      Curator and researcher specialising in participatory art and inclusive practices. She joined
+      the organisation in 2016, bringing in its inclusion and curatorial strands. Director of the
+      NGO since 2025.
+
+- photo: valeria-karpan.jpg
+  group: current
+  name: { uk: Валерія Карпань, en: Valeria Karpan }
+  role: { uk: "Співзасновниця, художниця, кураторка", en: "Co-founder, artist, curator" }
+  bio:
+    uk: >-
+      Художниця, педагогиня і кураторка. Співзасновниця Культурних географій з 2015 року. Розробляє
+      освітні програми, веде дослідження і пише сценарії. Спеціалізується на партиципаторних
+      форматах і роботі з різними аудиторіями.
+    en: >-
+      Artist, educator and curator. Co-founder of Cultural Geographies in 2015. She develops
+      educational programmes, leads research and writes scripts, specialising in participatory
+      formats and work with diverse audiences.
+
+- photo: yulia-sobol.jpg
+  group: former
+  name: { uk: Юлія Соболь, en: Yulia Sobol }
+  role: { uk: "Співзасновниця, координаторка 2015–2025", en: "Co-founder, coordinator 2015–2025" }
+  bio:
+    uk: Співзасновниця організації, координаторка програм протягом десяти років.
+    en: Co-founder of the organisation and its programme coordinator for ten years.
+
+- photo: galyna-sukhomud.jpg
+  group: former
+  name: { uk: Галина Сухомуд, en: Galyna Sukhomud }
+  role: { uk: "Співзасновниця, програмна координаторка 2015–2020", en: "Co-founder, programme coordinator 2015–2020" }
+  bio:
+    uk: Співзасновниця і програмна координаторка першого етапу організації.
+    en: Co-founder and programme coordinator during the organisation's first years.
+
+- photo: dana-kosmina.jpg
+  group: former
+  name: { uk: Дана Косміна, en: Dana Kosmyna }
+  role: { uk: "Архітекторка, художниця, ілюстраторка", en: "Architect, artist, illustrator" }
+  bio:
+    uk: Учасниця проєктів організації, архітекторка і художниця.
+    en: Architect and artist who took part in the organisation's projects.
+
+- photo: ksenia-utievska.jpg
+  group: former
+  name: { uk: Ксенія Утієвська, en: Ksenia Utievska }
+  role: { uk: "Дослідницька консультантка", en: "Research consultant" }
+  bio:
+    uk: Дослідницька консультантка, що підтримувала аналітичні проєкти організації.
+    en: Research consultant who supported the organisation's analytical projects.
+
+- photo: lora-litkovska.jpg
+  group: former
+  name: { uk: Лора Літковська, en: Lora Lytkovska }
+  role: { uk: "Педагогиня для дітей і молоді", en: "Educator for children and young people" }
+  bio:
+    uk: Педагогиня, що розробляла і вела освітні програми для дітей і молоді.
+    en: Educator who designed and led educational programmes for children and young people.

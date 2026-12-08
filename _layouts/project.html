@@ -1,14 +1,14 @@
 ---
 layout: default
 ---
-
+{% assign t = site.data.i18n[page.lang] %}
 <div class="page-header">
   <div class="container--narrow">
-    <p class="page-header__section"><a href="{{ '/proekty/' | relative_url }}">Проєкти</a></p>
+    <p class="page-header__section"><a href="{{ t.projects_url | relative_url }}">{{ t.projects }}</a></p>
     <h1>{{ page.title }}</h1>
     <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:1rem;">
       {% for tag in page.tags %}
-      <span class="tag">{{ tag }}</span>
+      <span class="tag">{{ t.tags[tag] | default: tag }}</span>
       {% endfor %}
     </div>
   </div>
@@ -37,12 +37,12 @@ layout: default
 
     {% if page.partners %}
     <hr style="border:none; border-top:1px solid var(--gray-200); margin:2rem 0;">
-    <p class="mono">Партнери</p>
+    <p class="mono">{{ t.partners }}</p>
     <p>{{ page.partners | join: ', ' }}</p>
     {% endif %}
 
     {% if page.role %}
-    <p class="mono" style="margin-top:1rem;">Роль ГО</p>
+    <p class="mono" style="margin-top:1rem;">{{ t.role }}</p>
     <p>{{ page.role }}</p>
     {% endif %}
 
