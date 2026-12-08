@@ -38,9 +38,10 @@ defaults:
 
 # Exclude
 exclude:
-- Gemfile
+  - Gemfile
   - Gemfile.lock
   - README.md
+  - vendor
   - oldsite/wp-includes
   - oldsite/wp-admin
   - oldsite/blog
