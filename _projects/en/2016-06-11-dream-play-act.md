@@ -2,7 +2,7 @@
 title: "Dream. Play. Act"
 ref: dream-play-act
 date: 2016-06-11
-tags: ['ngo', 'education']
+tags: ['ngo', 'education', 'children']
 role: "Organiser and author"
 photos: dream-play-act
 excerpt: "The Dream. Play. Act: Gamification for Action project was initiated and implemented together with Cultural di@logue and Urban curators in Kyiv and Kremenchuk cities with the support of Sm"

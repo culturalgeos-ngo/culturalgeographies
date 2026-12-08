@@ -742,3 +742,7 @@ img.no-bw { filter: none; }
   .site-footer .container { grid-template-columns: 1fr; gap: var(--space-md); }
   .variable-name-block { grid-template-columns: 1fr; }
 }
+
+/* Responsive video embeds (YouTube / Vimeo) in project pages */
+.video-embed { margin: var(--space-md, 1.5rem) 0; }
+.video-embed iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }

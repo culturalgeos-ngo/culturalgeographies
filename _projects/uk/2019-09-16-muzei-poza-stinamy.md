@@ -2,7 +2,7 @@
 title: "Музей поза стінами"
 ref: museum-behind-the-walls
 date: 2019-09-16
-tags: ['ngo', 'education']
+tags: ['ngo', 'education', 'children']
 role: "Організатор і автор"
 photos: museum-behind-the-walls
 excerpt: "Курс мав на меті навчити учасниць і учасників розуміти значення та історію архітектури, міських ритуалів, символів і звичок."

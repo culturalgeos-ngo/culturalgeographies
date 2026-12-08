@@ -2,7 +2,7 @@
 title: "Big City Small City"
 ref: big-city-small-city
 date: 2015-06-11
-tags: ['ngo', 'education']
+tags: ['ngo', 'education', 'children']
 role: "Organiser and author"
 photos: big-city-small-city
 excerpt: "Big City Small City is our first big project held in August 2015 which brought together artists, architects, sociologists, geographers, activists in work with children in public spa"

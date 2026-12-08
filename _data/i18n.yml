@@ -40,6 +40,7 @@ uk:
     education: Освіта
     art: Мистецтво
     books: Видання
+    children: Дитячі географії
     inclusion: Інклюзія
     research: Дослідження
   tags:
@@ -48,6 +49,7 @@ uk:
     education: освіта
     art: мистецтво
     books: видання
+    children: дитячі географії
     inclusion: інклюзія
     research: дослідження
   pub_tabs:
@@ -110,6 +112,7 @@ en:
     education: Education
     art: Art
     books: Publications
+    children: Children’s Geographies
     inclusion: Inclusion
     research: Research
   tags:
@@ -118,6 +121,7 @@ en:
     education: education
     art: art
     books: publications
+    children: children’s geographies
     inclusion: inclusion
     research: research
   pub_tabs:

@@ -2,7 +2,7 @@
 title: "Game Of The Blocks"
 ref: game-of-the-blocks
 date: 2017-06-11
-tags: ['ngo', 'education']
+tags: ['ngo', 'education', 'children']
 role: "Organiser and author"
 photos: game-of-the-blocks
 excerpt: "Game of The Blocks – is an educational role board game which gathers adults and children aged 8+ and enables learn more about city planning, urban processes, and negotiations withi"

@@ -2,7 +2,7 @@
 title: "Jas: Лекція Та Практична Майстерня"
 ref: jas
 date: 2015-09-16
-tags: ['ngo', 'education']
+tags: ['ngo', 'education', 'children']
 role: "Організатор і автор"
 photos: jas-lecture-and-workshop
 excerpt: "Барбара фон Ягов, архітекторка та консультантка з культурної освіти, представила діяльність JAS Jugend Architektur Stadt e.V. (Молодь Архітектура Місто) – громадської організації, що"

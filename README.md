@@ -109,7 +109,7 @@ Methodology notes, Фотозвіти / Photo reports, or Відкриті на�
 Entries are listed newest first and are published at `/blog/<name>/` and `/en/blog/<name>/`.
 Put their photos in `assets/images/posts/<name>/`.
 
-Tags are written in English (`ngo`, `education`, `art`, `books`, `inclusion`,
+Tags are written in English (`ngo`, `education`, `art`, `books`, `inclusion`, `children`,
 `research`, `supported`); their displayed names in each language come from
 `_data/i18n.yml`.
 

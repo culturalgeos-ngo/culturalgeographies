@@ -2,7 +2,7 @@
 title: "Jas: Lecture And Workshop"
 ref: jas
 date: 2015-09-16
-tags: ['ngo', 'education']
+tags: ['ngo', 'education', 'children']
 role: "Organiser and author"
 photos: jas-lecture-and-workshop
 excerpt: "Barbara von Jagow, diplomated architect and consultant in cultural education presented activities of JAS Jugend Architektur Stadt e.V. (YOUTH ARCHITECTURE CITY) – the nonprofit assoc"
