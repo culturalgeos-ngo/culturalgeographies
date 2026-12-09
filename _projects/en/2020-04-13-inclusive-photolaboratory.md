@@ -8,6 +8,8 @@ photos: inclusive-photolaboratory
 excerpt: "The Inclusive Photolaboratory is a long-term project exploring multisensory approaches to visual art and creating conditions for people with visual impairments to take part in contemporary visual culture."
 ---
 
+<div class="video-embed"><iframe src="https://player.vimeo.com/video/304867515" title="Tactile perception (short version)" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+
 The Inclusive Photolaboratory is a long-term project that explores multisensory approaches to works of visual art and creates conditions for people with visual impairments to take part in contemporary visual culture, from which they are mostly excluded.
 
 In the educational programme, blind participants study photography together with professional sighted photographers. Classes take place in small groups. Alongside the basics of photography, the participants explore how tactile means can convey visual material.

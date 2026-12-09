@@ -24,3 +24,7 @@ Kyiv – Chervonograd, Ukraine, 21–28 July.
 **To apply** to the project please fill in the form [goo.gl/ZUuaP8](https://goo.gl/ZUuaP8) May, 14, 23:59 the latest. In case of any questions, please contact Galyna Sukhomud regarding the participation from the Ukrainian side and Valentyna Zalevska from the German side. Program description [in PDF](https://goo.gl/UCAXOE).
 
 The project is realized by NGO “Cultural Geographies” (Kyiv, Ukraine) and [Citizens of Europe e.V.](http://www.citizens-of-europe.eu/) (Berlin, Germany). The project is implemented within “MEET UP! German-Ukrainian Youth Encounters” program with the support of the Foundation “Remembrance, Responsibility and Future” (EVZ) and Jugend für Europa – German National Agency of Erasmus+ Youth in Action.
+
+Videos made by the participants:
+
+<div class="video-embed"><iframe src="https://www.youtube.com/embed/t8WXMi0Lt5o" title="Videos made by the participants" loading="lazy" allowfullscreen></iframe></div>

@@ -24,6 +24,8 @@ layout: default
 
     {{ content }}
 
+    {% if page.pdf %}{% include pdf-viewer.html %}{% endif %}
+
     {% assign gallery = project_photos | where_exp: "f", "f.path != project_cover" %}
     {% if gallery.size > 0 %}
     <div class="project-gallery">

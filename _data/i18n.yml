@@ -32,6 +32,10 @@ uk:
   latest: Останнє
   pdf_loading: Завантаження...
   pdf_error: Не вдалось завантажити PDF
+  book_cover: Обкладинка
+  book_back: Задня обкладинка
+  book_prev: Попередній розворот
+  book_next: Наступний розворот
   date_format: "%d.%m.%Y"
   filters:
     all: Всі
@@ -104,6 +108,10 @@ en:
   latest: Latest
   pdf_loading: Loading...
   pdf_error: Could not load the PDF
+  book_cover: Cover
+  book_back: Back cover
+  book_prev: Previous spread
+  book_next: Next spread
   date_format: "%d.%m.%Y"
   filters:
     all: All

@@ -113,6 +113,20 @@ Tags are written in English (`ngo`, `education`, `art`, `books`, `inclusion`, `c
 `research`, `supported`); their displayed names in each language come from
 `_data/i18n.yml`.
 
+## Books and zines (PDF)
+
+A book is a project page with `layout: publication`, a `books` tag and a
+`pdf:` path to a file in `assets/publications/` (see
+`_projects/*/2020-10-20-spontaneous-archive-publication.md`). Add
+`pdf_spreads: true` to show the PDF as two-page spreads (first and last pages
+alone), and `pdf_cover:` with an image path to show that image as the front
+cover. The same fields work on an ordinary project page: the book then appears
+below the project text, as on the “(Not) a Real Job” zine. Compress large PDFs before adding
+them; GitHub rejects files over 100 MB.
+
+To embed a video, put the player in a `<div class="video-embed">…</div>` so
+it resizes with the page.
+
 ## Photos
 
 All photos live in `assets/images/`:

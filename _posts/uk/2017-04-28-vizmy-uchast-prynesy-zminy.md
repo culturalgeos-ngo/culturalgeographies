@@ -24,3 +24,7 @@ image: /assets/images/projects/take-part-bring-change/03-bezimennii-001.png
 **Щоб подати заявку** на участь у проєкті, заповніть форму [goo.gl/ZUuaP8](https://goo.gl/ZUuaP8) до 14 травня, 23:59. З питаннями щодо участі з української сторони звертайтеся до Галини Сухомуд, з німецької – до Валентини Залевської. Опис програми [у PDF](https://goo.gl/UCAXOE).
 
 Проєкт реалізують ГО «Культурні географії» (Київ, Україна) та [Citizens of Europe e.V.](http://www.citizens-of-europe.eu/) (Берлін, Німеччина) в рамках програми «MEET UP! Німецько-українські молодіжні зустрічі» за підтримки фонду «Пам’ять, відповідальність і майбутнє» (EVZ) та Jugend für Europa – Національного агентства Німеччини програми Erasmus+ «Молодь у дії».
+
+Відео, створені учасни_цями проєкту:
+
+<div class="video-embed"><iframe src="https://www.youtube.com/embed/t8WXMi0Lt5o" title="Відео учасни_ць" loading="lazy" allowfullscreen></iframe></div>

@@ -1,0 +1,242 @@
+{% comment %}
+  PDF book viewer. Used by the publication and project layouts when page.pdf is set.
+  Front matter:
+    pdf:         path to the PDF (assets/publications/...)
+    pdf_spreads: true  -> show two-page spreads like an open book
+    pdf_cover:   optional image path; shown as the front cover before page 1
+                 (for PDFs that contain only the inner pages)
+  In spread mode the first page (or the cover) sits alone on the right,
+  then pages follow in pairs; the back sits alone on the left.
+  Narrow screens fall back to one page at a time, in the same order.
+{% endcomment %}
+{% assign t = site.data.i18n[page.lang] %}
+<div class="pdf-viewer-wrap{% if page.pdf_spreads %} pdf-viewer-wrap--spreads{% endif %}" id="book">
+  <div class="pdf-viewer-toolbar">
+    <div class="pdf-viewer-info">
+      <span class="mono">{{ page.title }}</span>
+    </div>
+    <div class="pdf-viewer-controls">
+      <button class="pdf-btn" id="prev-page" aria-label="{{ t.book_prev }}">←</button>
+      <span class="pdf-page-info mono">
+        <span id="current-page">—</span> / <span id="total-pages">—</span>
+      </span>
+      <button class="pdf-btn" id="next-page" aria-label="{{ t.book_next }}">→</button>
+      <button class="pdf-btn" id="zoom-out" aria-label="−">−</button>
+      <button class="pdf-btn" id="zoom-in" aria-label="+">+</button>
+      <a href="{{ page.pdf | relative_url }}" download class="pdf-btn pdf-btn--download">↓ PDF</a>
+    </div>
+  </div>
+  <div class="pdf-canvas-wrap" id="pdf-canvas-wrap">
+    <canvas id="pdf-canvas"></canvas>
+    <div class="pdf-loading" id="pdf-loading">
+      <span class="mono">{{ t.pdf_loading }}</span>
+    </div>
+  </div>
+</div>
+
+<style>
+.pdf-viewer-wrap { margin: 2rem 0 3rem; border: 1px solid var(--gray-200); }
+.pdf-viewer-wrap--spreads { width: min(1200px, 94vw); position: relative; left: 50%; transform: translateX(-50%); }
+.pdf-viewer-toolbar { display:flex; align-items:center; justify-content:space-between; padding:0.7rem 1rem; border-bottom:1px solid var(--gray-200); background:var(--gray-100); flex-wrap:wrap; gap:0.5rem; }
+.pdf-viewer-controls { display:flex; align-items:center; gap:0.4rem; }
+.pdf-page-info { font-size:0.7rem; color:var(--gray-600); padding:0 0.4rem; white-space:nowrap; }
+.pdf-btn { font-family:var(--font-mono); font-size:0.7rem; padding:0.3rem 0.7rem; border:1px solid var(--gray-200); background:var(--white); color:var(--black); cursor:pointer; transition:all 0.15s; text-decoration:none; display:inline-flex; align-items:center; }
+.pdf-btn:hover { background:var(--green-dark); color:var(--white); border-color:var(--green-dark); }
+.pdf-btn:disabled { opacity:0.35; cursor:default; background:var(--white); color:var(--black); border-color:var(--gray-200); }
+.pdf-btn--download { border-color:var(--green-dark); color:var(--green-dark); }
+.pdf-canvas-wrap { position:relative; background:var(--gray-100); min-height:400px; padding:1.5rem 1rem; overflow:auto; text-align:center; }
+#pdf-canvas { display:inline-block; vertical-align:top; filter:none; cursor:pointer; }
+.pdf-fit #pdf-canvas { max-width:100%; max-height:80vh; }
+.pdf-loading { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:var(--gray-400); pointer-events:none; }
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function() {
+  var pdfUrl = '{{ page.pdf | relative_url }}';
+  var wantSpreads = {% if page.pdf_spreads %}true{% else %}false{% endif %};
+  var coverUrl = {% if page.pdf_cover %}'{{ page.pdf_cover | relative_url }}'{% else %}null{% endif %};
+  var L = { cover: {{ t.book_cover | jsonify }}, back: {{ t.book_back | jsonify }} };
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  var wrap = document.getElementById('pdf-canvas-wrap');
+  var canvas = document.getElementById('pdf-canvas');
+  var ctx = canvas.getContext('2d');
+  var loading = document.getElementById('pdf-loading');
+  var prevBtn = document.getElementById('prev-page'), nextBtn = document.getElementById('next-page');
+
+  var pdfDoc = null, coverImg = null, pageW = 0, pageH = 0;
+  var leaves = [], views = [], current = 0, zoom = 1, spreads = wantSpreads, token = 0;
+  var cache = {};   // leaf key + resolution -> rendered canvas
+
+  // A leaf is one physical page: {type:'pdf', n}, {type:'cover'}, {type:'back'} or {type:'blank'}.
+  function buildLeaves(n) {
+    var l = [];
+    if (coverUrl) l.push({ type: 'cover' });
+    if (coverUrl && spreads) l.push({ type: 'blank' });          // inside front cover
+    for (var i = 1; i <= n; i++) l.push({ type: 'pdf', n: i });
+    if (coverUrl) {
+      if (spreads) {
+        // If the last page falls on the left, the inside back cover faces it.
+        // Either way the back cover then sits alone on a left page.
+        if ((l.length - 1) % 2 === 1) l.push({ type: 'blank' });
+      }
+      l.push({ type: 'back' });
+    }
+    return l;
+  }
+
+  // Group leaves into what is visible at once. Spreads: first alone on the right,
+  // then pairs, and a last odd leaf alone on the left.
+  function buildViews() {
+    var v = [];
+    if (!spreads) { leaves.forEach(function(x) { if (x.type !== 'blank') v.push([x]); }); return v; }
+    v.push([null, leaves[0]]);
+    for (var i = 1; i < leaves.length; i += 2) v.push([leaves[i], leaves[i + 1] || null]);
+    return v;
+  }
+
+  function key(leaf) { return leaf.type === 'pdf' ? 'p' + leaf.n : leaf.type; }
+
+  // Size (in device pixels) of one page so the whole view fits the box.
+  function pageScale() {
+    var dpr = window.devicePixelRatio || 1;
+    var perRow = views[current] && views[current].length === 2 ? 2 : 1;
+    var boxW = wrap.clientWidth - 32;
+    var boxH = window.innerHeight * 0.8;
+    var fit = Math.min(boxW / (pageW * perRow), boxH / pageH);
+    return { css: fit * zoom, px: fit * zoom * dpr };
+  }
+
+  function renderLeaf(leaf, s) {
+    var k = key(leaf) + '@' + s.toFixed(3);
+    if (cache[k]) return cache[k];
+    var c = document.createElement('canvas');
+    c.width = Math.round(pageW * s); c.height = Math.round(pageH * s);
+    var cx = c.getContext('2d');
+    var p;
+    if (leaf.type === 'pdf') {
+      p = pdfDoc.getPage(leaf.n).then(function(pg) {
+        return pg.render({ canvasContext: cx, viewport: pg.getViewport({ scale: s }) }).promise;
+      });
+    } else {
+      cx.fillStyle = (leaf.type === 'blank') ? '#fff' : coverBg;
+      cx.fillRect(0, 0, c.width, c.height);
+      if (leaf.type === 'cover' && coverImg) {
+        var r = Math.min(c.width / coverImg.width, c.height / coverImg.height);
+        var w = coverImg.width * r, h = coverImg.height * r;
+        cx.drawImage(coverImg, (c.width - w) / 2, (c.height - h) / 2, w, h);
+      }
+      p = Promise.resolve();
+    }
+    cache[k] = p.then(function() { return c; });
+    return cache[k];
+  }
+
+  function label(view) {
+    var parts = view.filter(function(x) { return x && x.type !== 'blank'; }).map(function(x) {
+      return x.type === 'pdf' ? x.n : (x.type === 'cover' ? L.cover : L.back);
+    });
+    if (parts.length === 2 && typeof parts[0] === 'number' && typeof parts[1] === 'number') return parts[0] + '–' + parts[1];
+    return parts.join(' · ') || '—';
+  }
+
+  function show(idx, animate) {
+    var my = ++token;
+    var view = views[idx];
+    var s = pageScale();
+    loading.style.display = 'flex';
+    Promise.all(view.map(function(leaf) { return leaf ? renderLeaf(leaf, s.px) : null; })).then(function(imgs) {
+      if (my !== token) return;              // a newer turn started: drop this one
+      var w = Math.round(pageW * s.px), h = Math.round(pageH * s.px);
+      canvas.width = w * view.length; canvas.height = h;
+      canvas.style.width = (pageW * s.css * view.length) + 'px';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      imgs.forEach(function(img, i) {
+        if (!img) return;                    // empty side of a lone first/last page
+        ctx.drawImage(img, i * w, 0);
+        if (view.length === 2 && view[0] && view[1] && i === 1) {   // soft fold shadow along the spine
+          var g = ctx.createLinearGradient(w - w * 0.04, 0, w + w * 0.04, 0);
+          g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, 'rgba(0,0,0,0.12)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g; ctx.fillRect(w - w * 0.04, 0, w * 0.08, h);
+        }
+      });
+      canvas.style.boxShadow = 'none';
+      wrap.classList.toggle('pdf-fit', zoom === 1);
+      loading.style.display = 'none';
+      document.getElementById('current-page').textContent = label(view);
+      prevBtn.disabled = idx === 0; nextBtn.disabled = idx === views.length - 1;
+      if (animate && canvas.animate) canvas.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+      // Prepare the next spread so turning feels instant.
+      if (views[idx + 1]) views[idx + 1].forEach(function(l) { if (l) renderLeaf(l, s.px); });
+    }).catch(function(e) { if (my === token) { console.error(e); loading.style.display = 'none'; } });
+  }
+
+  function go(d) {
+    var next = current + d;
+    if (!pdfDoc || next < 0 || next >= views.length) return;
+    current = next; show(current, true);
+  }
+
+  function relayout() {
+    var narrow = window.innerWidth < 700;
+    var s = wantSpreads && !narrow;
+    var leaf = views.length ? views[current].filter(Boolean)[0] : null;
+    if (s !== spreads || !views.length) {
+      spreads = s; leaves = buildLeaves(pdfDoc.numPages); views = buildViews(); cache = {};
+      // keep the reader on the same page when switching layout
+      current = 0;
+      if (leaf) views.forEach(function(v, i) { if (v.some(function(x) { return x && key(x) === key(leaf); })) current = i; });
+    }
+    show(current, false);
+  }
+
+  var coverBg = '#fff';
+  var coverReady = !coverUrl ? Promise.resolve() : new Promise(function(res) {
+    var img = new Image();
+    img.onload = function() {
+      coverImg = img;
+      try {                                  // page colour = the image's top-left pixel
+        var c = document.createElement('canvas'); c.width = c.height = 1;
+        var cx = c.getContext('2d'); cx.drawImage(img, 0, 0, 1, 1, 0, 0, 1, 1);
+        var d = cx.getImageData(0, 0, 1, 1).data; coverBg = 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')';
+      } catch (e) {}
+      res();
+    };
+    img.onerror = function() { res(); };
+    img.src = coverUrl;
+  });
+
+  Promise.all([pdfjsLib.getDocument(pdfUrl).promise, coverReady]).then(function(r) {
+    pdfDoc = r[0];
+    return pdfDoc.getPage(1);
+  }).then(function(p1) {
+    var vp = p1.getViewport({ scale: 1 });
+    pageW = vp.width; pageH = vp.height;
+    document.getElementById('total-pages').textContent = pdfDoc.numPages;
+    relayout();
+    var t; window.addEventListener('resize', function() { clearTimeout(t); t = setTimeout(relayout, 200); });
+  }).catch(function() {
+    loading.innerHTML = '<span class="mono" style="color:var(--gray-400)">{{ t.pdf_error }}</span>';
+  });
+
+  prevBtn.addEventListener('click', function() { go(-1); });
+  nextBtn.addEventListener('click', function() { go(1); });
+  // Click the left half of the book to go back, the right half to go forward.
+  canvas.addEventListener('click', function(e) {
+    var r = canvas.getBoundingClientRect();
+    go(e.clientX - r.left < r.width / 2 ? -1 : 1);
+  });
+  document.getElementById('zoom-in').addEventListener('click', function() {
+    zoom = Math.min(zoom + 0.5, 3); cache = {}; show(current, false);
+  });
+  document.getElementById('zoom-out').addEventListener('click', function() {
+    zoom = Math.max(zoom - 0.5, 1); cache = {}; show(current, false);
+  });
+  document.addEventListener('keydown', function(e) {
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+})();
+</script>
