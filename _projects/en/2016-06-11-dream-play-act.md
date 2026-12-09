@@ -1,7 +1,7 @@
 ---
 title: "Dream. Play. Act"
 ref: dream-play-act
-date: 2016-06-11
+date: 2016-09-30
 tags: ['ngo', 'education', 'children']
 role: "Organiser and author"
 photos: dream-play-act

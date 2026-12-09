@@ -1,7 +1,7 @@
 ---
 title: "Мрій. Грай. Дій"
 ref: dream-play-act
-date: 2016-06-11
+date: 2016-09-30
 tags: ['ngo', 'education', 'children']
 role: "Організатор і автор"
 photos: dream-play-act

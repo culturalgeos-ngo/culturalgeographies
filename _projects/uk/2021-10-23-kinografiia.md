@@ -1,7 +1,7 @@
 ---
 title: "Кінографія"
 ref: kinography
-date: 2021-10-23
+date: 2021-11-11
 tags: ['supported', 'research']
 role: "Інформаційна підтримка"
 photos: kinography

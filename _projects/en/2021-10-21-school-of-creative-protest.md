@@ -1,7 +1,7 @@
 ---
 title: "The School of Creative Protest"
 ref: school-of-creative-protest
-date: 2021-10-21
+date: 2021-11-28
 tags: ['ngo', 'art', 'education']
 role: "Co-organiser"
 photos: school-of-creative-protest

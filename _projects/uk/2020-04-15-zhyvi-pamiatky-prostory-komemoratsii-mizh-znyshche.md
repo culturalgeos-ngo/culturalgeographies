@@ -1,7 +1,7 @@
 ---
 title: "Живі Пам’Ятки — Простори Комеморації Між Знищенням І Відтворенням"
 ref: living-monuments
-date: 2020-04-15
+date: 2018-09-30
 tags: ['ngo', 'art']
 role: "Організатор і автор"
 photos: living-monuments

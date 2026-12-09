@@ -1,7 +1,7 @@
 ---
 title: "Сліди Міста"
 ref: city-traces
-date: 2016-06-11
+date: 2017-12-01
 tags: ['ngo', 'art']
 role: "Організатор і автор"
 photos: city-traces

@@ -1,7 +1,7 @@
 ---
 title: "City Traces"
 ref: city-traces
-date: 2016-06-11
+date: 2017-12-01
 tags: ['ngo', 'art']
 role: "Organiser and author"
 photos: city-traces

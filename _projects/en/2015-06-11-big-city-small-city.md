@@ -1,7 +1,7 @@
 ---
 title: "Big City Small City"
 ref: big-city-small-city
-date: 2015-06-11
+date: 2015-08-31
 tags: ['ngo', 'education', 'children']
 role: "Organiser and author"
 photos: big-city-small-city

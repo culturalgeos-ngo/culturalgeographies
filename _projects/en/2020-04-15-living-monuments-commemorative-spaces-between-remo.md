@@ -1,7 +1,7 @@
 ---
 title: "Living Monuments: Commemorative Spaces Between Removal And Re-Invention"
 ref: living-monuments
-date: 2020-04-15
+date: 2018-09-30
 tags: ['ngo', 'art']
 role: "Organiser and author"
 photos: living-monuments
