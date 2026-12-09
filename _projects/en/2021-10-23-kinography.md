@@ -1,9 +1,9 @@
 ---
 title: "Kinography"
 ref: kinography
-date: 2021-11-11
-tags: ['supported', 'research']
-role: "Information support"
+date: 2021-10-23
+tags: ['supported by us', 'research']
+role: "Organizational and information support"
 photos: kinography
 excerpt: "An independent initiative that explores and maps the past and present of the Ukrainian cinema network."
 ---
@@ -20,7 +20,8 @@ With this project we seek to understand:
 
 Website of the project: **[kinography.org](https://www.kinography.org/)**
 
-The project is supported by the Ukrainian Cultural Foundation.
+The project was initiated by Olena Syrbu and Ksenia Rybak, members of the Occupy Kyiv Cinemas initiative, and carried out in collaboration with Maryna Khrypun and Valeriia Karpan, with organizational and informational support from the NGO Cultural Geographies, and financial support from the Ukrainian Cultural Foundation.
+
 
 ### Recordings of the events organized during the project (in Ukrainian)
 
